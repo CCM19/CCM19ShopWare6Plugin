@@ -33,6 +33,7 @@ function setupShopwareCookieEvents() {
         'wishlist-*': ['wishlist-enabled'], // Shopware Wishlist
         'wishlist-enabled': ['wishlist-enabled'], // Shopware Wishlist
         '_swa_anonymousId': ['_swa_consent_enabled'], // Shopware Analytics
+        '_swa_userTraits': ['_swa_consent_enabled'], // Shopware Analytics
         'df-random-userid': ['df-session'], // DooFinder
         'df-session': ['df-session'], // DooFinder
         YSC: ['youtube-video'], // Youtube
@@ -45,17 +46,30 @@ function setupShopwareCookieEvents() {
         '_dis_mads': ['_dis_mads'], // Microsoft Ads (D-I-S integration)
         '_dis_pinterest': ['_dis_pinterest'], // Pinterest Ads (D-I-S integration)
         '_dis_tiktok': ['_dis_tiktok'], // Tiktok Ads (D-I-S integration)
+        '_dis_gtag': ['_dis_gtag'], // Google Tag Manager (D-I-S integration)
+        '_dis_openai': ['_dis_openai'], // ChatGPT Ads (D-I-S integration)
+        '__oppref':  ['_dis_openai'], // ^
         '_GRECAPTCHA': ['_GRECAPTCHA'], // reCAPTCHA (native Shopware integration)
+        'easymGoogleSPDBasic': ['easymGoogleSPDBasic'], // Google Automated Discounts (easym integration)
+        'vuid': ['vimeo-video'], // Vimeo
+        '_osm_session': ['tcinn-ac-finish-map'], // OpenStreetMap (tcinn Lieferkarte integration)
+        'sib_cuid': ['is_sib_cuid'], // Brevo
+        '_et_coid': ['etracker_consent'], // eTracker
+        'faq-youtube-cookie': ['faq-youtube-cookie'], // FAQ Youtube/Vimeo integration
     };
     // Values for these special cookies (default: '1')
     const specialCookieValues = {
         'atl_newsletter_modal_closed': '0',
         '_dis_ga': '_ga',
         '_dis_gads': '_gads',
+        '_dis_gtag': '_gtag',
         '_dis_meta': '_fbp',
         '_dis_mads': '_microsoft',
         '_dis_pinterest': '_pinterest',
         '_dis_tiktok': '_tiktok',
+        '_dis_openai': '_oppref',
+        'easymGoogleSPDBasic': 'true',
+        'faq-youtube-cookie': 'true',
     };
 
     // Check which of the marker cookies are already set
