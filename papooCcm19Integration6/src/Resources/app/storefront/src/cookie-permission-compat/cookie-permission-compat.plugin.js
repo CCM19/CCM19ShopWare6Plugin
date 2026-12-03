@@ -33,7 +33,7 @@ function setupShopwareCookieEvents() {
         'wishlist-*': ['wishlist-enabled'], // Shopware Wishlist
         'wishlist-enabled': ['wishlist-enabled'], // Shopware Wishlist
         '_swa_anonymousId': ['_swa_consent_enabled'], // Shopware Analytics
-        '_swa_userTraits': ['_swa_consent_enabled'], // Shopware Analytics
+        '_swa_consent_enabled': ['_swa_consent_enabled'], // Shopware Analytics
         'df-random-userid': ['df-session'], // DooFinder
         'df-session': ['df-session'], // DooFinder
         YSC: ['youtube-video'], // Youtube
@@ -136,6 +136,13 @@ function setupShopwareCookieEvents() {
             }
 
             document.$emitter.publish(COOKIE_CONFIGURATION_UPDATE, updatedCookies);
+        }
+
+        // Special case: native Shopware Analytics integration
+        if ('_swa_consent_enabled' in knownCookies) {
+            window._swaConsentGranted = !!activeCookies['_swa_consent_enabled'];
+            let swaEvent = new CustomEvent('sw-analytics-consent', { detail: { consent: !!activeCookies['_swa_consent_enabled'] } });
+            document.dispatchEvent(swaEvent);
         }
     }
 
