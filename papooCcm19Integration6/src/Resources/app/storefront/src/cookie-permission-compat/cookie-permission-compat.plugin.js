@@ -13,7 +13,12 @@ export default class CookiePermissionCompat extends CookiePermissionPlugin {
     }
 }
 
-function setupShopwareCookieEvents() {
+export function setupShopwareCookieEvents() {
+    // Guard: may be called from CookiePermissionCompat.init() and from the fallback in main.js
+    if (window.__ccm19ShopwareCookieEventsSetup) {
+        return;
+    }
+    window.__ccm19ShopwareCookieEventsSetup = true;
     // == Cause Shopware cookie consent signals when CCM19 consent changed and set special marker cookies ==
     var timer = null;
     var knownCookies = {};
