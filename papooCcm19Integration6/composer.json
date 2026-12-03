@@ -1,7 +1,7 @@
 {
 	"name": "papoo/ccm19integration6",
 	"description": "This plugin integrates the CCM19 Cookie Consent Manager.",
-	"version": "v1.1.12",
+	"version": "v1.1.13",
 	"type": "shopware-platform-plugin",
 	"license": "proprietary",
 	"authors": [
@@ -10,10 +10,16 @@
 			"role": "Manufacturer"
 		}
 	],
+	"config": {
+		"allow-plugins": {
+			"symfony/runtime": true
+		}
+	},
 	"require": {
 		"shopware/core": "6.*",
 		"shopware/storefront": "*",
-		"shopware/administration": "6.*"
+		"shopware/administration": "6.*",
+		"symfony/runtime": "^7.1"
 	},
 	"extra": {
 		"shopware-plugin-class": "Papoo\\Ccm19Integration\\papooCcm19Integration6",
